@@ -7,7 +7,13 @@ import { ScoreBar } from '@/components/ui/ScoreBar';
 import { ScoreBadge, TrustBadge } from '@/components/ui/TrustBadge';
 import { ArrowRight, Hospital, Plane, Wifi as WifiIcon } from 'lucide-react';
 
+import { MOCK_CITIES } from '@/lib/api/cities';
+
 interface Props { params: { slug: string } }
+
+export function generateStaticParams() {
+  return MOCK_CITIES.map((c) => ({ slug: c.slug }));
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const city = await getCityBySlug(params.slug);

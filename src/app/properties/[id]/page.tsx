@@ -6,8 +6,14 @@ import { TrustBadge, ScoreBadge } from '@/components/ui/TrustBadge';
 import { ScoreBar } from '@/components/ui/ScoreBar';
 import { Wifi, Zap, PawPrint, BedDouble, Bath, Ruler, Phone, ArrowRight, Clock } from 'lucide-react';
 
+import { MOCK_LISTINGS } from '@/lib/api/listings';
+
 interface Props {
   params: { id: string };
+}
+
+export function generateStaticParams() {
+  return MOCK_LISTINGS.map((l) => ({ id: l.id }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

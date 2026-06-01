@@ -58,7 +58,7 @@ export async function getListingById(id: string): Promise<ExpatListing | null> {
 }
 
 // Fallback mock data for when core API is unavailable
-const MOCK_LISTINGS: ExpatListing[] = [
+export const MOCK_LISTINGS: ExpatListing[] = [
   {
     id: '1', title: 'Fully Furnished 2BR Condo in BGC', price: 55000,
     listingType: 'FOR_RENT', city: 'BGC', province: 'Metro Manila',

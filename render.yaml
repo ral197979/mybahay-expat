@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: mybahay-expat
+    runtime: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: out
+    pullRequestPreviewsEnabled: true
+    envVars:
+      - key: MYBAHAY_CORE_API_URL
+        sync: false
+      - key: MYBAHAY_CORE_PUBLIC_API_KEY
+        sync: false
+      - key: NEXT_PUBLIC_MYBAHAY_CORE_API_URL
+        sync: false
+      - key: NEXT_PUBLIC_SITE_URL
+        sync: false
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

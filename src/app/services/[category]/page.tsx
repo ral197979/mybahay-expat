@@ -7,6 +7,10 @@ import { Star, MapPin, Globe, Clock, ArrowRight } from 'lucide-react';
 
 interface Props { params: { category: string } }
 
+export function generateStaticParams() {
+  return SERVICE_CATEGORIES.map((c) => ({ category: c.slug }));
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const cat = SERVICE_CATEGORIES.find((c) => c.slug === params.category);
   if (!cat) return { title: 'Service Not Found' };

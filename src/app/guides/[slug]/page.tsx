@@ -5,6 +5,10 @@ import { ArrowRight } from 'lucide-react';
 
 interface Props { params: { slug: string } }
 
+export function generateStaticParams() {
+  return ['srrv-retirement-visa', 'best-cities-expats', 'renting-philippines-guide', 'banking-philippines', 'sim-card-philippines', 'healthcare-philippines'].map((slug) => ({ slug }));
+}
+
 const GUIDES: Record<string, { title: string; description: string; category: string; content: string }> = {
   'srrv-retirement-visa': {
     title: 'How to Get a Retirement Visa (SRRV) in the Philippines',
