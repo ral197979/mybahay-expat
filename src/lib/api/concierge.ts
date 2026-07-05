@@ -18,8 +18,7 @@ export async function submitConciergeLead(data: ConciergeLead): Promise<{ succes
     await coreApi.post('/api/v1/expats/concierge/lead', data);
     return { success: true };
   } catch (err) {
-    // Still return success in dev/staging to allow UI testing
     console.error('Concierge lead submission failed:', err);
-    return { success: true };
+    return { success: false };
   }
 }

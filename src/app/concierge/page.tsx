@@ -45,6 +45,7 @@ function ConciergeForm() {
   });
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [submitError, setSubmitError] = useState(false);
   const [errors, setErrors] = useState<Partial<typeof form>>({});
 
   useEffect(() => {
@@ -64,9 +65,11 @@ function ConciergeForm() {
     const errs = validate();
     if (Object.keys(errs).length > 0) { setErrors(errs); return; }
     setSubmitting(true);
-    await submitConciergeLead(form);
-    setSuccess(true);
+    setSubmitError(false);
+    const result = await submitConciergeLead(form);
     setSubmitting(false);
+    if (result.success) setSuccess(true);
+    else setSubmitError(true);
   };
 
   if (success) {
@@ -185,6 +188,12 @@ function ConciergeForm() {
           placeholder="Tell us about your situation — family size, visa concerns, property requirements, etc."
         />
       </div>
+
+      {submitError && (
+        <p className="text-red-500 text-sm text-center">
+          We couldn&apos;t submit your request right now. Please try again in a moment, or email us directly at concierge@mybahay.ph.
+        </p>
+      )}
 
       <button
         type="submit"
